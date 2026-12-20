@@ -1,0 +1,8 @@
+{
+  "name": "Tech Girl Era — Data & AI Portfolio Visualizer",
+  "description": "Interactive visualization studio showcasing five Data & AI portfolio hero concepts with a Minimal vs. Tech Girl Era toggle, live hypothesis testing, orbiting skill nodes, executable Python cell, and draggable sticker canvas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

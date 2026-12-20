@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF8F5;
+    color: #141418;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCounterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-orbit {
+  animation: orbitSpin 28s linear infinite;
+}
+
+.animate-orbit-counter {
+  animation: orbitCounterSpin 28s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitCounterSpin 36s linear infinite;
+}
+
+.animate-orbit-reverse-counter {
+  animation: orbitSpin 36s linear infinite;
+}
+
+.orbit-paused,
+.orbit-paused .animate-orbit,
+.orbit-paused .animate-orbit-counter,
+.orbit-paused .animate-orbit-reverse,
+.orbit-paused .animate-orbit-reverse-counter {
+  animation-play-state: paused;
+}
+
+.dot-grid-cream {
+  background-image: radial-gradient(rgba(74, 111, 165, 0.22) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+.dot-grid-space {
+  background-image: radial-gradient(rgba(247, 197, 216, 0.16) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit,
+  .animate-orbit-counter,
+  .animate-orbit-reverse,
+  .animate-orbit-reverse-counter {
+    animation: none !important;
+  }
+}
