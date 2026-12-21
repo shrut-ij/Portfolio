@@ -2,12 +2,40 @@ export type CanvasSurface = 'cream' | 'space';
 export type ProjectCategory = 'all' | 'data' | 'ml' | 'maths';
 export type OrbitPillarId = 'data' | 'ml' | 'maths' | 'ai';
 
+export const PROFILE_LINKS = {
+  email: 'shrutijain3477.sj@gmail.com',
+  github: 'https://github.com/shrutijain-placeholder',
+  linkedin: 'https://linkedin.com/in/shrutijain-placeholder',
+  resumePdf: '/Shruti_Jain_Resume.pdf',
+};
+
+export interface CoreFocusSkill {
+  id: string;
+  label: string;
+  filter: ProjectCategory;
+  matchKeyword: string;
+}
+
+export const CORE_FOCUS_SKILLS: CoreFocusSkill[] = [
+  { id: 'python', label: 'Python', filter: 'all', matchKeyword: 'python' },
+  { id: 'sql-dbt', label: 'SQL & dbt', filter: 'data', matchKeyword: 'dbt' },
+  { id: 'ml', label: 'Machine Learning', filter: 'ml', matchKeyword: 'ml' },
+  { id: 'stats', label: 'Experimentation (P < 0.05)', filter: 'maths', matchKeyword: 'cuped' },
+  { id: 'llm', label: 'LLM Evaluation', filter: 'ml', matchKeyword: 'rag' },
+];
+
+export const STARTER_QUESTIONS = [
+  'What data pipelines have you built?',
+  'Tell me about your churn uplift ML model',
+  'How do you cut A/B test runtime?',
+  'Show me Shruti’s education timeline',
+];
+
 export interface OrbitQuestionNode {
   id: OrbitPillarId;
   shortLabel: string;
   question: string;
   pillarTitle: string;
-  ring: 'inner' | 'outer';
   angleDeg: number;
   headlineMetric: string;
   answer: string;
@@ -16,17 +44,17 @@ export interface OrbitQuestionNode {
   linkLabel: string;
 }
 
+// Evenly spaced 90° apart on a single rotating ring
 export const HERO_ORBIT_NODES: OrbitQuestionNode[] = [
   {
     id: 'data',
     shortLabel: 'Data',
     question: 'What data pipelines have you built?',
     pillarTitle: 'Data Engineering & Warehousing',
-    ring: 'inner',
-    angleDeg: -35,
+    angleDeg: -45,
     headlineMetric: '1.2M+ rows / day · 99.95% SLA',
     answer:
-      'I design idempotent ELT pipelines using Python, SQL, dbt, and Airflow—most recently consolidating 14 raw product event streams into a clean Snowflake star schema that cut analytical query cost by 34%.',
+      'I design idempotent ELT pipelines using Python, SQL, dbt, and Airflow—consolidating 14 raw event streams into a Snowflake star schema that cut warehouse compute by 34%.',
     linkedFilter: 'data',
     linkedSectionId: 'projects',
     linkLabel: 'Filter Data projects',
@@ -36,11 +64,10 @@ export const HERO_ORBIT_NODES: OrbitQuestionNode[] = [
     shortLabel: 'ML',
     question: 'Tell me about your ML projects',
     pillarTitle: 'Applied Machine Learning',
-    ring: 'outer',
-    angleDeg: 35,
+    angleDeg: 45,
     headlineMetric: '+11.4% retention lift',
     answer:
-      'I focus on practical ML that survives production: churn propensity models with calibrated probabilities, hybrid recommendation ranking, and automated drift monitoring wired into CI.',
+      'I focus on practical ML that survives production: calibrated churn uplift models, ranking pipelines, and automated drift checks wired straight into CI.',
     linkedFilter: 'ml',
     linkedSectionId: 'projects',
     linkLabel: 'Filter ML projects',
@@ -50,11 +77,10 @@ export const HERO_ORBIT_NODES: OrbitQuestionNode[] = [
     shortLabel: 'Maths',
     question: 'How do you apply maths & statistics?',
     pillarTitle: 'Mathematics & Statistical Modeling',
-    ring: 'inner',
-    angleDeg: 145,
+    angleDeg: 135,
     headlineMetric: 'P < 0.05 · 60+ experiments',
     answer:
-      'From linear algebra and probability theory to power analysis and CUPED variance reduction, I ground every model and experiment in clear math so teams act on real signal instead of noise.',
+      'From probability and linear algebra to power analysis and CUPED variance reduction, I ground every experiment in rigorous math so teams act on signal instead of noise.',
     linkedFilter: 'maths',
     linkedSectionId: 'projects',
     linkLabel: 'Filter Maths projects',
@@ -64,11 +90,10 @@ export const HERO_ORBIT_NODES: OrbitQuestionNode[] = [
     shortLabel: 'AI',
     question: 'What is your experience with AI & LLMs?',
     pillarTitle: 'LLM Evaluation & Retrieval',
-    ring: 'outer',
-    angleDeg: 220,
+    angleDeg: 225,
     headlineMetric: '-62% hallucination rate',
     answer:
-      'I build retrieval-augmented systems with structured citation checks and automated evaluation harnesses—pairing fast embedding search with deterministic guardrails before any response reaches a user.',
+      'I build retrieval-augmented systems with structured citation checks and automated eval harnesses—pairing fast embedding search with deterministic guardrails.',
     linkedFilter: 'ml',
     linkedSectionId: 'how-it-works',
     linkLabel: 'See how this site works',
@@ -81,6 +106,16 @@ export const NOW_ITEMS = [
   { label: 'Reading', value: 'Designing Data-Intensive Applications' },
 ];
 
+export interface ImpactVizDatum {
+  label: string;
+  before: number;
+  after: number;
+  unit: string;
+  betterDirection: 'lower' | 'higher';
+  summaryNote: string;
+  deltaText: string;
+}
+
 export interface PortfolioProject {
   id: string;
   title: string;
@@ -88,6 +123,10 @@ export interface PortfolioProject {
   year: string;
   summary: string;
   metric: string;
+  metricNumber: number;
+  metricPrefix: string;
+  metricSuffix: string;
+  metricDecimals?: number;
   stack: string[];
   problem: string;
   approach: string;
@@ -95,6 +134,9 @@ export interface PortfolioProject {
   featured: boolean;
   visualType: 'pipeline' | 'forecast' | 'experiment' | 'embeddings' | 'anomaly' | 'cohort';
   keywords: string[];
+  repoUrl: string;
+  demoUrl: string;
+  impactViz: ImpactVizDatum[];
 }
 
 export const PROJECTS: PortfolioProject[] = [
@@ -105,13 +147,38 @@ export const PROJECTS: PortfolioProject[] = [
     year: '2026',
     summary: 'Unified 14 disparate ingestion streams into versioned dbt models with automated freshness checks.',
     metric: '-34% warehouse compute',
+    metricNumber: 34,
+    metricPrefix: '-',
+    metricSuffix: '% compute',
     stack: ['Python', 'SQL', 'dbt', 'Snowflake', 'Airflow'],
     problem: 'Analytics teams waited 18 hours for inconsistent product metrics across three billing and clickstream tables.',
     approach: 'Built incremental staging models, partitioned parquet ingestion, and Slack-routed schema contract tests.',
     outcome: 'Cut P95 dashboard refresh from 18 hours to 22 minutes while reducing monthly compute spend by 34%.',
     featured: true,
     visualType: 'pipeline',
-    keywords: ['data', 'pipeline', 'dbt', 'sql', 'snowflake', 'airflow', 'warehouse', 'etl', 'elt', 'cost'],
+    keywords: ['data', 'pipeline', 'dbt', 'sql', 'snowflake', 'airflow', 'warehouse', 'etl', 'elt', 'cost', 'python'],
+    repoUrl: 'https://github.com/shrutijain-placeholder/event-lakehouse',
+    demoUrl: 'https://shrutijain-placeholder.dev/projects/event-lakehouse',
+    impactViz: [
+      {
+        label: 'Monthly Compute Cost',
+        before: 100,
+        after: 66,
+        unit: 'index',
+        betterDirection: 'lower',
+        summaryNote: 'Normalized compute credits billed per month',
+        deltaText: '-34%',
+      },
+      {
+        label: 'P95 Refresh Latency',
+        before: 18,
+        after: 0.37,
+        unit: 'hrs',
+        betterDirection: 'lower',
+        summaryNote: '18 hrs dropped to 22 minutes end-to-end',
+        deltaText: '-98%',
+      },
+    ],
   },
   {
     id: 'churn-uplift',
@@ -120,6 +187,10 @@ export const PROJECTS: PortfolioProject[] = [
     year: '2025',
     summary: 'Calibrated gradient-boosted model prioritizing retention outreach by incremental lift rather than raw risk.',
     metric: '+11.4% net retention',
+    metricNumber: 11.4,
+    metricPrefix: '+',
+    metricSuffix: '% retention',
+    metricDecimals: 1,
     stack: ['Python', 'LightGBM', 'scikit-learn', 'SHAP', 'FastAPI'],
     problem: 'Generic risk scoring wasted support incentives on users who would renew anyway or churn regardless.',
     approach: 'Trained a two-model T-learner uplift pipeline on 18 months of engagement cohorts with Platt calibration.',
@@ -127,6 +198,28 @@ export const PROJECTS: PortfolioProject[] = [
     featured: true,
     visualType: 'forecast',
     keywords: ['ml', 'machine learning', 'churn', 'lightgbm', 'uplift', 'retention', 'python', 'shap', 'fastapi'],
+    repoUrl: 'https://github.com/shrutijain-placeholder/churn-uplift-ranker',
+    demoUrl: 'https://shrutijain-placeholder.dev/projects/churn-uplift',
+    impactViz: [
+      {
+        label: '6-Week Renewal Rate',
+        before: 71.2,
+        after: 82.6,
+        unit: '%',
+        betterDirection: 'higher',
+        summaryNote: 'Holdout cohort across 42,000 active accounts',
+        deltaText: '+11.4 pts',
+      },
+      {
+        label: 'Incentive Spend Efficiency',
+        before: 42,
+        after: 79,
+        unit: '%',
+        betterDirection: 'higher',
+        summaryNote: 'Share of outreach reaching persuadable users',
+        deltaText: '+88%',
+      },
+    ],
   },
   {
     id: 'cuped-lab',
@@ -135,13 +228,39 @@ export const PROJECTS: PortfolioProject[] = [
     year: '2025',
     summary: 'Open-source Python notebook toolkit automating sample sizing, variance reduction, and sequential P < 0.05 checks.',
     metric: '2.1× faster test reads',
+    metricNumber: 2.1,
+    metricPrefix: '',
+    metricSuffix: '× faster reads',
+    metricDecimals: 1,
     stack: ['Python', 'SciPy', 'Statsmodels', 'Pandas'],
     problem: 'Product teams frequently peeked at A/B dashboards early, inflating false positive rates and stalling launches.',
     approach: 'Implemented pre-experiment covariate adjustment (CUPED) and O’Brien-Fleming alpha-spending boundaries.',
     outcome: 'Shortened median experiment duration by 52% while keeping Type I error strictly bounded below 0.05.',
     featured: true,
     visualType: 'experiment',
-    keywords: ['maths', 'math', 'mathematics', 'probability', 'statistics', 'stats', 'p < 0.05', 'ab test', 'experiment', 'cuped', 'hypothesis', 'causal'],
+    keywords: ['maths', 'math', 'mathematics', 'probability', 'statistics', 'stats', 'p < 0.05', 'ab test', 'experiment', 'cuped', 'hypothesis', 'causal', 'python'],
+    repoUrl: 'https://github.com/shrutijain-placeholder/cuped-lab',
+    demoUrl: 'https://shrutijain-placeholder.dev/projects/cuped-lab',
+    impactViz: [
+      {
+        label: 'Median Test Duration',
+        before: 28,
+        after: 13.4,
+        unit: 'days',
+        betterDirection: 'lower',
+        summaryNote: 'Time to reach 80% statistical power at α = 0.05',
+        deltaText: '-52%',
+      },
+      {
+        label: 'Metric Variance',
+        before: 100,
+        after: 54,
+        unit: 'index',
+        betterDirection: 'lower',
+        summaryNote: 'Pre-experiment covariate adjustment reduction',
+        deltaText: '-46%',
+      },
+    ],
   },
   {
     id: 'rag-eval-suite',
@@ -150,13 +269,38 @@ export const PROJECTS: PortfolioProject[] = [
     year: '2026',
     summary: 'Automated regression harness measuring retrieval recall, citation fidelity, and answer faithfulness.',
     metric: '-62% hallucination rate',
+    metricNumber: 62,
+    metricPrefix: '-',
+    metricSuffix: '% hallucinations',
     stack: ['Python', 'PyTorch', 'Vector Search', 'Eval Harness'],
     problem: 'Prompt and chunking tweaks silently degraded citation accuracy on complex technical documentation queries.',
     approach: 'Curated 250 golden Q&A pairs and added nightly hybrid BM25 + dense retrieval benchmarks in CI.',
     outcome: 'Reduced unsupported claims by 62% and kept end-to-end retrieval latency under 380ms P95.',
     featured: false,
     visualType: 'embeddings',
-    keywords: ['ai', 'llm', 'rag', 'embeddings', 'evaluation', 'retrieval', 'hallucination', 'search', 'ml'],
+    keywords: ['ai', 'llm', 'rag', 'embeddings', 'evaluation', 'retrieval', 'hallucination', 'search', 'ml', 'python'],
+    repoUrl: 'https://github.com/shrutijain-placeholder/rag-eval-suite',
+    demoUrl: 'https://shrutijain-placeholder.dev/projects/rag-eval-suite',
+    impactViz: [
+      {
+        label: 'Unsupported Claim Rate',
+        before: 18.4,
+        after: 7.0,
+        unit: '%',
+        betterDirection: 'lower',
+        summaryNote: 'Measured on 250 golden Q&A benchmark pairs',
+        deltaText: '-62%',
+      },
+      {
+        label: 'Top-5 Retrieval Recall',
+        before: 69,
+        after: 93,
+        unit: '%',
+        betterDirection: 'higher',
+        summaryNote: 'After switching to hybrid BM25 + dense rerank',
+        deltaText: '+24 pts',
+      },
+    ],
   },
   {
     id: 'sensor-anomaly',
@@ -165,13 +309,38 @@ export const PROJECTS: PortfolioProject[] = [
     year: '2024',
     summary: 'Robust seasonal decomposition and isolation scoring flagging telemetry drift before customer impact.',
     metric: '94% precision on alerts',
+    metricNumber: 94,
+    metricPrefix: '',
+    metricSuffix: '% precision',
     stack: ['Python', 'NumPy', 'Prophet', 'Grafana'],
     problem: 'Static threshold alerts generated over 120 noisy false alarms per week during expected seasonal peaks.',
     approach: 'Combined STL seasonal residuals with median absolute deviation bands tailored per metric cadence.',
     outcome: 'Cut false-positive pages by 78% while preserving 94% precision on genuine pipeline incidents.',
     featured: false,
     visualType: 'anomaly',
-    keywords: ['maths', 'math', 'mathematics', 'anomaly', 'time series', 'drift', 'monitoring', 'telemetry', 'statistics'],
+    keywords: ['maths', 'math', 'mathematics', 'anomaly', 'time series', 'drift', 'monitoring', 'telemetry', 'statistics', 'python'],
+    repoUrl: 'https://github.com/shrutijain-placeholder/time-series-anomaly',
+    demoUrl: 'https://shrutijain-placeholder.dev/projects/sensor-anomaly',
+    impactViz: [
+      {
+        label: 'False Alarms / Week',
+        before: 120,
+        after: 26,
+        unit: 'alerts',
+        betterDirection: 'lower',
+        summaryNote: 'Noisy pages eliminated across seasonal peaks',
+        deltaText: '-78%',
+      },
+      {
+        label: 'Alert Precision',
+        before: 58,
+        after: 94,
+        unit: '%',
+        betterDirection: 'higher',
+        summaryNote: 'Verified true incidents flagged before SLA breach',
+        deltaText: '+36 pts',
+      },
+    ],
   },
   {
     id: 'cohort-warehouse',
@@ -180,6 +349,9 @@ export const PROJECTS: PortfolioProject[] = [
     year: '2024',
     summary: 'Semantic layer standardizing ARR, activation, and cohort retention definitions across finance and product.',
     metric: '140+ governed metrics',
+    metricNumber: 140,
+    metricPrefix: '',
+    metricSuffix: '+ metrics',
     stack: ['SQL', 'dbt Semantic Layer', 'BigQuery', 'Looker'],
     problem: 'Weekly exec reviews routinely stalled over conflicting SQL definitions of active users and expansion ARR.',
     approach: 'Centralized business logic into tested YAML metric definitions with lineage graphs and data dictionaries.',
@@ -187,6 +359,28 @@ export const PROJECTS: PortfolioProject[] = [
     featured: false,
     visualType: 'cohort',
     keywords: ['data', 'sql', 'metrics', 'cohort', 'retention', 'dbt', 'bigquery', 'analytics', 'warehouse'],
+    repoUrl: 'https://github.com/shrutijain-placeholder/cohort-metrics-layer',
+    demoUrl: 'https://shrutijain-placeholder.dev/projects/cohort-warehouse',
+    impactViz: [
+      {
+        label: 'Governed Metrics',
+        before: 24,
+        after: 142,
+        unit: 'defs',
+        betterDirection: 'higher',
+        summaryNote: 'Single source of truth synced to Looker & BI',
+        deltaText: '5.9×',
+      },
+      {
+        label: 'Ad-Hoc Report Turnaround',
+        before: 48,
+        after: 16,
+        unit: 'hrs',
+        betterDirection: 'lower',
+        summaryNote: 'Retired 38 conflicting spreadsheet trackers',
+        deltaText: '3× faster',
+      },
+    ],
   },
 ];
 
@@ -485,15 +679,34 @@ export function queryPortfolioIndex(rawQuery: string): AssistantReply {
     .toLowerCase()
     .replace(/[^a-z0-9\s.<]/g, ' ')
     .split(/\s+/)
-    .filter((t) => t.length >= 2 && !['the', 'and', 'you', 'your', 'are', 'for', 'with', 'about', 'what', 'how', 'tell', 'have', 'this', 'that'].includes(t));
+    .filter(
+      (t) =>
+        t.length >= 2 &&
+        ![
+          'the',
+          'and',
+          'you',
+          'your',
+          'are',
+          'for',
+          'with',
+          'about',
+          'what',
+          'how',
+          'tell',
+          'have',
+          'this',
+          'that',
+          'show',
+        ].includes(t)
+    );
 
-  // Direct check for greetings / contact / resume
   const lower = cleaned.toLowerCase();
   if (lower.includes('resume') || lower.includes('résumé') || lower.includes('cv')) {
     return {
       question: cleaned,
       answer:
-        'You can open or download Shruti’s formatted résumé right from the "View résumé" button in the hero intro or contact section. It highlights her B.Eng, Data and AI diplomas, and recent Data & AI engineering roles.',
+        'You can open or download Shruti’s PDF résumé right from the "View résumé" button in the hero intro or contact section. It highlights her B.Eng, Data and AI diplomas, and recent Data & AI engineering roles.',
       sourceLabel: 'Résumé · Overview',
       sectionId: 'contact',
       linkLabel: 'Jump to contact & résumé',
@@ -509,14 +722,19 @@ export function queryPortfolioIndex(rawQuery: string): AssistantReply {
       linkLabel: 'Open contact section',
     };
   }
-  if (lower.includes('education') || lower.includes('degree') || lower.includes('diploma') || lower.includes('school')) {
+  if (
+    lower.includes('education') ||
+    lower.includes('degree') ||
+    lower.includes('diploma') ||
+    lower.includes('school')
+  ) {
     return {
       question: cleaned,
       answer:
         'Shruti completed a B.Eng in Computer Systems (McMaster), a Postgraduate Diploma in Data Analytics & Engineering, and a Postgraduate Diploma in Artificial Intelligence focused on LLM evaluation and RAG.',
       sourceLabel: 'Education · 3 Programmes',
       sectionId: 'education',
-      linkLabel: 'View education timeline',
+      linkLabel: 'Jump to education section',
     };
   }
 

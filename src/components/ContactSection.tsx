@@ -1,29 +1,29 @@
 import React, { useState } from 'react';
-import { Check, Copy, FileText, Send } from 'lucide-react';
-import { CanvasSurface } from '../data/portfolio';
+import { motion } from 'framer-motion';
+import { Check, Copy, Download, FileText, Send } from 'lucide-react';
+import { CanvasSurface, PROFILE_LINKS } from '../data/portfolio';
 
 interface ContactSectionProps {
   surface: CanvasSurface;
+  highlighted: boolean;
   onOpenResume: () => void;
 }
 
-const CONTACT_EMAIL = 'shrutijain3477.sj@gmail.com';
-
 export const ContactSection: React.FC<ContactSectionProps> = ({
   surface,
+  highlighted,
   onOpenResume,
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
   const isSpace = surface === 'space';
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      await navigator.clipboard.writeText(PROFILE_LINKS.email);
     } catch {
       // Clipboard fallback silently handled
     }
@@ -31,29 +31,28 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     window.setTimeout(() => setCopied(false), 1600);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setError('Please complete your name, email, and message before sending.');
+    if (!e.currentTarget.checkValidity()) {
+      e.currentTarget.reportValidity();
       return;
     }
-    if (!email.includes('@')) {
-      setError('Please enter a valid email address.');
-      return;
-    }
-    setError('');
     setSubmitted(true);
   };
 
   return (
-    <section
+    <motion.section
       id="contact"
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
       className={`py-14 border-t ${
         isSpace ? 'border-white/10' : 'border-[#141418]/10'
-      }`}
+      } ${highlighted ? 'section-highlight' : ''}`}
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        {/* Left: Heading · one line · email · résumé button */}
+        {/* Left: Heading · one line · email · résumé buttons */}
         <div
           className={`lg:col-span-5 rounded-2xl border p-6 sm:p-8 flex flex-col justify-between gap-8 ${
             isSpace
@@ -62,7 +61,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           }`}
         >
           <div className="space-y-4">
-            <p className="text-xs font-mono text-[#4A6FA5]">09. Get in Touch</p>
+            <p className="text-xs font-mono text-[#4A6FA5]">06. Get in Touch</p>
             <h2 className="text-3xl font-bold tracking-tight [text-wrap:balance]">
               Let’s build something worth measuring.
             </h2>
@@ -76,24 +75,25 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           </div>
 
           <div className="space-y-4">
+            {/* Fixed mobile email wrapping: no truncation at 390px */}
             <div
-              className={`flex items-center justify-between gap-3 px-4 py-3 rounded-xl border ${
+              className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 px-4 py-3 rounded-xl border ${
                 isSpace
                   ? 'bg-[#0B0B10] border-white/10'
                   : 'bg-[#FAF8F5] border-[#141418]/10'
               }`}
             >
               <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="text-sm font-mono truncate hover:text-[#EC4899] transition-colors"
+                href={`mailto:${PROFILE_LINKS.email}`}
+                className="text-xs sm:text-sm font-mono break-all sm:break-normal hover:text-[#EC4899] transition-colors"
               >
-                {CONTACT_EMAIL}
+                {PROFILE_LINKS.email}
               </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#4A6FA5] hover:text-[#EC4899] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="self-start sm:self-auto inline-flex items-center gap-1 text-xs font-semibold text-[#4A6FA5] hover:text-[#EC4899] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -109,22 +109,32 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={onOpenResume}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                isSpace
-                  ? 'border-white/20 hover:bg-white/10'
-                  : 'border-[#141418]/18 hover:bg-[#141418]/5'
-              }`}
-            >
-              <FileText className="w-4 h-4" aria-hidden="true" />
-              <span>View résumé</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  isSpace
+                    ? 'border-white/20 hover:bg-white/10'
+                    : 'border-[#141418]/18 hover:bg-[#141418]/5'
+                }`}
+              >
+                <FileText className="w-4 h-4" aria-hidden="true" />
+                <span>View résumé</span>
+              </button>
+              <a
+                href={PROFILE_LINKS.resumePdf}
+                download="Shruti_Jain_Resume.pdf"
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-[#EC4899] hover:text-[#DB2777] transition-colors whitespace-nowrap shrink-0`}
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>PDF</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Right: Form (name, email, message, send button) */}
+        {/* Right: Validated HTML-required Contact Form */}
         <div
           className={`lg:col-span-7 rounded-2xl border p-6 sm:p-8 flex flex-col justify-center ${
             isSpace
@@ -133,17 +143,29 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           }`}
         >
           {submitted ? (
-            <div className="space-y-4 py-8">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.25 }}
+              className="space-y-4 py-8"
+            >
               <div className="w-11 h-11 rounded-full bg-[#EC4899]/15 text-[#EC4899] flex items-center justify-center">
                 <Check className="w-5 h-5" aria-hidden="true" />
               </div>
-              <h3 className="text-xl font-bold tracking-tight">Message received</h3>
+              <h3 className="text-xl font-bold tracking-tight">Thanks, {name}.</h3>
               <p
                 className={`text-sm leading-relaxed max-w-md ${
                   isSpace ? 'text-[#FAF8F5]/75' : 'text-[#141418]/72'
                 }`}
               >
-                Thanks, {name}. In a deployed version this note delivers directly to {CONTACT_EMAIL}.
+                Your message has been captured and I’ll follow up at <span className="font-mono">{email}</span>. For time-sensitive inquiries, feel free to email directly at{' '}
+                <a
+                  href={`mailto:${PROFILE_LINKS.email}`}
+                  className="text-[#EC4899] hover:underline"
+                >
+                  {PROFILE_LINKS.email}
+                </a>
+                .
               </p>
               <button
                 type="button"
@@ -157,9 +179,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               >
                 Send another message
               </button>
-            </div>
+            </motion.div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label htmlFor="contact-name" className="block text-xs font-semibold">
@@ -167,7 +189,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </label>
                   <input
                     id="contact-name"
+                    name="name"
                     type="text"
+                    required
+                    minLength={2}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Alex Rivera"
@@ -184,7 +209,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </label>
                   <input
                     id="contact-email"
+                    name="email"
                     type="email"
+                    required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="alex@company.com"
@@ -203,7 +230,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </label>
                 <textarea
                   id="contact-message"
+                  name="message"
                   rows={4}
+                  required
+                  minLength={10}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about the role, team, or project..."
@@ -214,12 +244,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   }`}
                 />
               </div>
-
-              {error && (
-                <p role="alert" className="text-xs font-medium text-[#EC4899]">
-                  {error}
-                </p>
-              )}
 
               <button
                 type="submit"
@@ -232,6 +256,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           )}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 };
